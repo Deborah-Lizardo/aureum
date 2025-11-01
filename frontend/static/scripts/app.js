@@ -1,6 +1,7 @@
+//script index.html (miguel)
 // Espera o DOM carregar completamente antes de executar o script
 document.addEventListener('DOMContentLoaded', () => {
-    lucide.createIcons();
+
     // --- Configuração Geral dos Gráficos ---
     // Define a cor padrão da fonte para os gráficos, para que fiquem legíveis no fundo escuro
     Chart.defaults.color = '#EAEAEA';
@@ -195,13 +196,21 @@ document.addEventListener('DOMContentLoaded', () => {
         listaSaidas.addEventListener('click', handleListClick);
     }
 
+});
+
+//codigo home usuário
+document.addEventListener('DOMContentLoaded', () => {
+
+    // Ativa os ícones Lucide
+    lucide.createIcons();
+
     // --- Variáveis Globais de Estado ---
     const state = {
         userName: "Usuário",
         preferredChart: "line", // 'line' ou 'bar'
         theme: "dark" // 'dark' ou 'light'
     };
-    
+
     const charts = {
         main: null,
         expenses: null
@@ -212,25 +221,25 @@ document.addEventListener('DOMContentLoaded', () => {
     const loginPage = document.getElementById('login-page');
     const preferencesPage = document.getElementById('preferences-page');
     const mainApp = document.getElementById('main-app');
-    
+
     const loginButton = document.getElementById('login-button');
     const savePrefsButton = document.getElementById('save-prefs-button');
-    
+
     const themeTogglePref = document.getElementById('theme-toggle-pref');
     const themeToggleSettings = document.getElementById('theme-toggle-settings');
     const chartOptions = document.querySelectorAll('.chart-option');
-    
+
     const navButtons = document.querySelectorAll('.nav-button');
     const appPages = document.querySelectorAll('#app-content .app-page');
-    
+
     const chatMessages = document.getElementById('chat-messages');
     const chatInput = document.getElementById('chat-input');
     const chatSendButton = document.getElementById('chat-send-button');
 
     const logoutButton = document.getElementById('logout-button');
-    
+
     const shortcutLinks = document.querySelectorAll('[data-page-link]');
-    
+
     // --- Novos Seletores de Ajustes ---
     const settingsPage = document.getElementById('settings-page');
     const settingsMain = document.getElementById('settings-main');
@@ -263,31 +272,31 @@ document.addEventListener('DOMContentLoaded', () => {
     function showAppPage(pageId) {
         // Esconde todas as páginas de conteúdo
         appPages.forEach(page => page.classList.add('hidden'));
-        
+
         // Mostra a página alvo
         const pageToShow = document.getElementById(pageId);
         if (pageToShow) {
             pageToShow.classList.remove('hidden');
         }
-        
+
         // Atualiza o estado ativo da navegação
         navButtons.forEach(button => {
             button.classList.toggle('active', button.dataset.page === pageId);
         });
-        
+
         // Renderiza gráficos específicos se a página for Despesas
         if (pageId === 'expenses-page') {
             renderExpensesChart();
         }
-        
+
         // Se for a página de Ajustes, reseta para o menu principal
         if (pageId === 'settings-page') {
             showSettingsMain();
         }
     }
-    
+
     // --- Funções de Navegação Interna (Ajustes) (NOVO) ---
-    
+
     /**
      * Mostra uma sub-página dentro de Ajustes (ex: 'settings-change-password')
      * @param {string} subpageId - O ID da sub-página
@@ -295,7 +304,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function showSettingsSubpage(subpageId) {
         settingsMain.classList.add('hidden');
         settingsSubpages.forEach(sp => sp.classList.add('hidden'));
-        
+
         const subpageToShow = document.getElementById(subpageId);
         if (subpageToShow) {
             subpageToShow.classList.remove('hidden');
@@ -310,9 +319,9 @@ document.addEventListener('DOMContentLoaded', () => {
         settingsMain.classList.remove('hidden');
     }
 
-    
+
     // --- Funções de Tema ---
-    
+
     /**
      * Aplica o tema (claro ou escuro) ao body.
      * @param {string} theme - 'light' ou 'dark'
@@ -343,17 +352,17 @@ document.addEventListener('DOMContentLoaded', () => {
      */
     function syncChartPreference(chartType) {
         state.preferredChart = chartType;
-        
+
         // Sincroniza botões em Preferências
         chartOptions.forEach(opt => {
             opt.classList.toggle('selected', opt.dataset.chartType === chartType);
         });
-        
+
         // Sincroniza botões em Ajustes
         chartPrefButtonsSettings.forEach(btn => {
             btn.classList.toggle('active', btn.dataset.chartType === chartType);
         });
-        
+
         // Renderiza o gráfico principal novamente
         renderMainChart();
     }
@@ -368,7 +377,7 @@ document.addEventListener('DOMContentLoaded', () => {
             grid: isLight ? varToHex('--color-border-light') : varToHex('--color-border')
         };
     }
-    
+
     /**
      * Converte uma variável CSS para seu valor Hex.
      */
@@ -381,7 +390,7 @@ document.addEventListener('DOMContentLoaded', () => {
      */
     function updateChartColors() {
         const colors = getChartColors();
-        
+
         [charts.main, charts.expenses].forEach(chartInstance => {
             if (chartInstance) {
                 if (chartInstance.options.scales.x) { // Proteção para doughnut
@@ -403,11 +412,11 @@ document.addEventListener('DOMContentLoaded', () => {
      */
     function renderMainChart() {
         if (!document.getElementById('mainChart')) return; // Não renderiza se a tela não estiver carregada
-        
+
         const ctx = document.getElementById('mainChart').getContext('2d');
         const chartTitle = document.getElementById('main-chart-title');
         const colors = getChartColors();
-        
+
         const lineData = {
             labels: ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun'],
             datasets: [{
@@ -476,17 +485,17 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     }
-    
+
     /**
      * Renderiza o gráfico de despesas (Doughnut).
      */
     function renderExpensesChart() {
         if (!document.getElementById('expensesChart')) return; // Não renderiza se a tela não estiver carregada
         if (charts.expenses) return; // Só renderiza se não existir
-        
+
         const ctx = document.getElementById('expensesChart').getContext('2d');
         const colors = getChartColors();
-        
+
         const data = {
             labels: ['Alimentação', 'Moradia', 'Transporte', 'Lazer', 'Outros'],
             datasets: [{
@@ -519,20 +528,20 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     }
-    
+
     // --- Funções da IA (Simulação) ---
 
     function addChatMessage(message, sender) {
         const msgDiv = document.createElement('div');
         msgDiv.classList.add('chat-message', sender);
-        
+
         const senderSpan = document.createElement('span');
         senderSpan.classList.add('sender');
         senderSpan.textContent = (sender === 'user') ? state.userName : 'Aureum IA';
-        
+
         msgDiv.appendChild(senderSpan);
         msgDiv.appendChild(document.createTextNode(message));
-        
+
         chatMessages.appendChild(msgDiv);
         chatMessages.scrollTop = chatMessages.scrollHeight; // Auto-scroll
     }
@@ -540,10 +549,10 @@ document.addEventListener('DOMContentLoaded', () => {
     function handleChatSend() {
         const message = chatInput.value.trim();
         if (message === '') return;
-        
+
         addChatMessage(message, 'user');
         chatInput.value = '';
-        
+
         // Simula resposta da IA
         setTimeout(() => {
             let aiResponse = "Desculpe, não entendi. Pode perguntar sobre seus gastos ou como economizar?";
@@ -566,11 +575,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 2. Preferências
     themeTogglePref.addEventListener('change', handleThemeToggle);
-    
+
     chartOptions.forEach(option => {
         option.addEventListener('click', () => {
             // Apenas atualiza o estado, o gráfico é renderizado ao salvar
-            state.preferredChart = option.dataset.chartType; 
+            state.preferredChart = option.dataset.chartType;
             chartOptions.forEach(opt => opt.classList.remove('selected'));
             option.classList.add('selected');
         });
@@ -583,14 +592,14 @@ document.addEventListener('DOMContentLoaded', () => {
         showAppPage('home-page'); // Mostra a Home ao entrar
         // renderMainChart() é chamado dentro de syncChartPreference
     });
-    
+
     // 3. Navegação Principal
     navButtons.forEach(button => {
         button.addEventListener('click', () => {
             showAppPage(button.dataset.page);
         });
     });
-    
+
     // 4. Atalhos da Home
     shortcutLinks.forEach(link => {
         link.addEventListener('click', () => {
@@ -605,7 +614,7 @@ document.addEventListener('DOMContentLoaded', () => {
             handleChatSend();
         }
     });
-    
+
     // 6. Configurações (ATUALIZADO)
     themeToggleSettings.addEventListener('change', handleThemeToggle);
 
