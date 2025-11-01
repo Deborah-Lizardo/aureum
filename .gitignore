@@ -1,1 +1,4 @@
-./idea
+# IDE / Editor files
+.idea/
+.idea/*.xml
+
