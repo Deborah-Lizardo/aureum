@@ -1,6 +1,6 @@
 // Espera o DOM carregar completamente antes de executar o script
 document.addEventListener('DOMContentLoaded', () => {
-
+    lucide.createIcons();
     // --- Configuração Geral dos Gráficos ---
     // Define a cor padrão da fonte para os gráficos, para que fiquem legíveis no fundo escuro
     Chart.defaults.color = '#EAEAEA';
@@ -194,13 +194,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (listaSaidas) {
         listaSaidas.addEventListener('click', handleListClick);
     }
-
-});
-//codigo marcelo
-document.addEventListener('DOMContentLoaded', () => {
-            
-    // Ativa os ícones Lucide
-    lucide.createIcons();
 
     // --- Variáveis Globais de Estado ---
     const state = {
