@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aureum - Login</title>
+    <!-- Incluindo Google Fonts (Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Link para o arquivo CSS externo -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Incluindo Chart.js para os gráficos -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Incluindo Lucide Icons para os ícones -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+</head>
+<body>
+
+    <!-- 
+      PÁGINA 1: LOGIN
+      Visível por padrão.
+    -->
+    <section id="login-page" class="app-page">
+        <div class="login-container card">
+            <img src="https://placehold.co/120x120/D4AF37/121212?text=Au" alt="Logo Aureum" class="login-logo">
+            <h2>Bem-vindo de volta</h2>
+            <p>Seu futuro vale ouro. Faça o login.</p>
+            
+            <form class="login-form">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" class="form-input" placeholder="seuemail@dominio.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Senha</label>
+                    <input type="password" id="password" class="form-input" placeholder="Sua senha" required>
+                </div>
+                <button type="submit" class="btn-primary" id="login-button">Entrar</button>
+            </form>
+            
+            <div class="login-links">
+                <a href="#">Esqueceu a senha?</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 
+      PÁGINA 2: PREFERÊNCIAS
+      Aparece após o login.
+    -->
+    <section id="preferences-page" class="app-page hidden">
+        <div class="preferences-container card">
+            <h2>Quase lá!</h2>
+            <p>Personalize sua experiência Aureum.</p>
+
+            <div class="pref-group">
+                <h3>Tema de Aparência</h3>
+                <div class="theme-selector">
+                    <span><i data-lucide="sun"></i> Tema Claro</span>
+                    <label class="switch">
+                        <input type="checkbox" id="theme-toggle-pref" checked>
+                        <span class="slider"></span>
+                    </label>
+                    <span><i data-lucide="moon"></i> Tema Escuro</span>
+                </div>
+            </div>
+
+            <div class="pref-group">
+                <h3>Gráfico Principal (Início)</h3>
+                <div class="chart-selector">
+                    <div class="chart-option selected" data-chart-type="line">
+                        <i data-lucide="line-chart"></i>
+                        <span>Evolução (Linha)</span>
+                    </div>
+                    <div class="chart-option" data-chart-type="bar">
+                        <i data-lucide="bar-chart-2"></i>
+                        <span>Receita x Despesa (Barra)</span>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="btn-primary" id="save-prefs-button" style="width: 100%;">Salvar e Continuar</button>
+        </div>
+    </section>
+    
+    <!-- 
+      PÁGINA 3: APLICATIVO PRINCIPAL
+      Aparece após salvar as preferências.
+    -->
+    <div id="main-app" class="hidden">
+        
+        <!-- Navegação (Lateral em desktop, inferior em mobile) -->
+        <nav class="app-nav">
+            <button class="nav-button active" data-page="home-page">
+                <i data-lucide="layout-dashboard"></i>
+                <span>Início</span>
+            </button>
+            <button class="nav-button" data-page="expenses-page">
+                <i data-lucide="arrow-down-circle"></i>
+                <span>Despesas</span>
+            </button>
+            <button class="nav-button" data-page="goals-page">
+                <i data-lucide="target"></i>
+                <span>Metas</span>
+            </button>
+            <button class="nav-button" data-page="ai-page">
+                <i data-lucide="sparkles"></i>
+                <span>Assistente IA</span>
+            </button>
+            <button class="nav-button" data-page="settings-page">
+                <i data-lucide="settings"></i>
+                <span>Ajustes</span>
+            </button>
+        </nav>
+
+        <!-- Conteúdo Principal -->
+        <main id="app-content">
+
+            <!-- 3a. Tela Inicial (Home) -->
+            <section id="home-page" class="app-page">
+                <div class="header">
+                    <h2>Olá, Usuário!</h2>
+                    <div class="avatar">U</div>
+                </div>
+
+                <!-- Resumo de Contas -->
+                <div class="summary-grid">
+                    <div class="summary-card card">
+                        <div class="summary-card-header">
+                            <i data-lucide="wallet"></i>
+                            <span>Saldo Atual</span>
+                        </div>
+                        <h3 class="amount">R$ 12.450,80</h3>
+                        <span class="change positive">+5.2%</span>
+                    </div>
+                    <div class="summary-card card">
+                        <div class="summary-card-header">
+                            <i data-lucide="arrow-down-circle"></i>
+                            <span>Despesas (Mês)</span>
+                        </div>
+                        <h3 class="amount">R$ 3.120,40</h3>
+                        <span class="change negative">-1.8%</span>
+                    </div>
+                    <div class="summary-card card">
+                        <div class="summary-card-header">
+                            <i data-lucide="trending-up"></i>
+                            <span>Investimentos</span>
+                        </div>
+                        <h3 class="amount">R$ 45.800,00</h3>
+                        <span class="change positive">+12.1%</span>
+                    </div>
+                    <div class="summary-card card">
+                        <div class="summary-card-header">
+                            <i data-lucide="check-circle"></i>
+                            <span>Metas</span>
+                        </div>
+                        <h3 class="amount">R$ 8.500 / 15.000</h3>
+                        <span class="change positive">56%</span>
+                    </div>
+                </div>
+
+                <!-- Gráfico Principal -->
+                <div class="main-chart-card card">
+                    <h3 id="main-chart-title">Evolução do Patrimônio</h3>
+                    <div class="chart-container">
+                        <canvas id="mainChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Atalhos -->
+                <div class="shortcuts-grid">
+                    <div class="shortcut-card card" data-page-link="ai-page">
+                        <i data-lucide="sparkles"></i>
+                        <h4>Assistente IA</h4>
+                        <p>Peça dicas de economia</p>
+                    </div>
+                    <div class="shortcut-card card" data-page-link="goals-page">
+                        <i data-lucide="target"></i>
+                        <h4>Minhas Metas</h4>
+                        <p>Ver progresso da viagem</p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 3b. Tela de Despesas -->
+            <section id="expenses-page" class="app-page hidden">
+                <h2>Despesas Detalhadas</h2>
+
+                <div class="detailed-chart-card card">
+                    <h3>Gastos por Categoria</h3>
+                    <div class="chart-container" style="height: 300px;">
+                        <canvas id="expensesChart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="expense-list">
+                    <h3>Últimas Transações</h3>
+                    <div class="expense-item">
+                        <div class="expense-item-info">
+                            <div class="expense-item-icon"><i data-lucide="shopping-cart"></i></div>
+                            <div>
+                                <h4>Supermercado</h4>
+                                <span>Hoje, 14:30</span>
+                            </div>
+                        </div>
+                        <span class="expense-item-amount">- R$ 340,50</span>
+                    </div>
+                    <div class="expense-item">
+                        <div class="expense-item-info">
+                            <div class="expense-item-icon"><i data-lucide="utensils"></i></div>
+                            <div>
+                                <h4>Restaurante</h4>
+                                <span>Ontem, 20:15</span>
+                            </div>
+                        </div>
+                        <span class="expense-item-amount">- R$ 120,00</span>
+                    </div>
+                    <div class="expense-item">
+                        <div class="expense-item-info">
+                            <div class="expense-item-icon"><i data-lucide="home"></i></div>
+                            <div>
+                                <h4>Aluguel</h4>
+                                <span>Dia 05/10</span>
+                            </div>
+                        </div>
+                        <span class="expense-item-amount">- R$ 1.800,00</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3c. Tela de Metas -->
+            <section id="goals-page" class="app-page hidden">
+                <h2>Minhas Metas</h2>
+
+                <!-- Meta em Destaque -->
+                <div class="featured-goal-card card">
+                    <div class="goal-card-header">
+                        <i data-lucide="airplane"></i>
+                        <h3>Viagem para o Japão</h3>
+                    </div>
+                    <div class="goal-card-progress">
+                        <div class="progress-text">
+                            <span class="amount">R$ 8.500,00</span>
+                            <span>Meta: R$ 15.000,00</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-bar-fill" style="width: 56%;"></div>
+                        </div>
+                    </div>
+                    <p style="color: var(--color-text-secondary); font-size: 0.9rem;">Faltam R$ 6.500,00. No seu ritmo atual, você atingirá esta meta em 8 meses.</p>
+                </div>
+
+                <!-- Outras Metas -->
+                <h3>Outras Metas</h3>
+                <div class="goal-grid">
+                    <div class="goal-card card">
+                        <div class="goal-card-header">
+                            <i data-lucide="shield"></i>
+                            <h3>Reserva de Emergência</h3>
+                        </div>
+                         <div class="goal-card-progress">
+                            <div class="progress-text">
+                                <span class="amount">R$ 12.000,00</span>
+                                <span>100%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-bar-fill" style="width: 100%; background-color: var(--color-positive);"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="goal-card card">
+                        <div class="goal-card-header">
+                            <i data-lucide="car"></i>
+                            <h3>Carro Novo</h3>
+                        </div>
+                         <div class="goal-card-progress">
+                            <div class="progress-text">
+                                <span class="amount">R$ 5.000,00</span>
+                                <span>10%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-bar-fill" style="width: 10%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 3d. Tela do Assistente IA -->
+            <section id="ai-page" class="app-page hidden">
+                <h2>Assistente IA</h2>
+                <div class="chat-container">
+                    <div class="chat-messages" id="chat-messages">
+                        <!-- Mensagem inicial da IA -->
+                        <div class="chat-message ai">
+                            <span class="sender">Aureum IA</span>
+                            Olá! Analisando seus gastos, notei que R$ 460,50 foram em restaurantes e supermercados nos últimos 2 dias. Posso te dar dicas para economizar em alimentação?
+                        </div>
+                    </div>
+                    <div class="chat-input-area">
+                        <input type="text" id="chat-input" class="form-input" placeholder="Digite sua mensagem...">
+                        <button class="btn-primary" id="chat-send-button">
+                            <i data-lucide="send"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3e. Tela de Configurações -->
+            <section id="settings-page" class="app-page hidden">
+                
+                <!-- Menu Principal de Ajustes -->
+                <div id="settings-main">
+                    <h2>Ajustes</h2>
+                    
+                    <div class="setting-group">
+                        <h3>Preferências</h3>
+                        <div class="setting-item">
+                            <span>Tema de Aparência</span>
+                            <label class="switch">
+                                <input type="checkbox" id="theme-toggle-settings" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <!-- Seletor de Gráfico (NOVO) -->
+                        <div class="setting-item">
+                            <span>Gráfico Principal</span>
+                            <div class="chart-selector-settings">
+                                <button class="btn-secondary chart-pref-btn active" data-chart-type="line">Linha</button>
+                                <button class="btn-secondary chart-pref-btn" data-chart-type="bar">Barra</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="setting-group">
+                        <h3>Segurança</h3>
+                         <div class="setting-item clickable" id="goto-change-password">
+                            <span>Alterar Senha</span>
+                            <i data-lucide="chevron-right"></i>
+                        </div>
+                        <div class="setting-item clickable" id="goto-spending-alerts">
+                            <span>Alertas de Gastos</span>
+                            <i data-lucide="chevron-right"></i>
+                        </div>
+                    </div>
+
+                    <div class="setting-group">
+                        <h3>Conta</h3>
+                        <div class="setting-item logout" id="logout-button">
+                            <span>Sair (Logout)</span>
+                            <i data-lucide="log-out"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sub-página: Alterar Senha (NOVO) -->
+                <div id="settings-change-password" class="settings-subpage hidden">
+                    <div class="settings-header">
+                        <button class="settings-back-btn" data-target="settings-main">
+                            <i data-lucide="chevron-left"></i>
+                        </button>
+                        <h2>Alterar Senha</h2>
+                    </div>
+                    <div class="form-group">
+                        <label for="current-password">Senha Atual</label>
+                        <input type="password" id="current-password" class="form-input" placeholder="Sua senha atual">
+                    </div>
+                    <div class="form-group">
+                        <label for="new-password">Nova Senha</label>
+                        <input type="password" id="new-password" class="form-input" placeholder="Mínimo 8 caracteres">
+                    </div>
+                    <div class="form-group">
+                        <label for="confirm-password">Confirmar Nova Senha</label>
+                        <input type="password" id="confirm-password" class="form-input" placeholder="Repita a nova senha">
+                    </div>
+                    <button class="btn-primary" style="width: 100%;">Salvar Alterações</button>
+                </div>
+                
+                <!-- Sub-página: Alertas de Gastos (NOVO) -->
+                <div id="settings-spending-alerts" class="settings-subpage hidden">
+                     <div class="settings-header">
+                        <button class="settings-back-btn" data-target="settings-main">
+                            <i data-lucide="chevron-left"></i>
+                        </button>
+                        <h2>Alertas de Gastos</h2>
+                    </div>
+                    
+                    <div class="setting-group">
+                        <h3>Notificações</h3>
+                        <div class="setting-item">
+                            <span>Alertas por Email</span>
+                            <label class="switch">
+                                <input type="checkbox" id="alert-email-toggle" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                         <div class="setting-item">
+                            <span>Alertas por Push</span>
+                            <label class="switch">
+                                <input type="checkbox" id="alert-push-toggle" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                     <div class="setting-group">
+                        <h3>Limites</h3>
+                        <div class="form-group">
+                            <label for="monthly-limit">Limite de Gasto Mensal (R$)</label>
+                            <input type="number" id="monthly-limit" class="form-input" value="3000">
+                        </div>
+                        <div class="setting-item">
+                            <span>Alertar ao atingir 90%</span>
+                            <label class="switch">
+                                <input type="checkbox" id="alert-limit-toggle" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                    <button class="btn-primary" style="width: 100%;">Salvar Alertas</button>
+                </div>
+
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Link para o arquivo JavaScript externo -->
+    <script src="app.js"></script>
+</body>
+</html>
