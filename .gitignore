@@ -1,4 +1,2 @@
-# IDE / Editor files
-.idea/
-.idea/*.xml
-
+.idea/*
+!.idea/.gitignore
