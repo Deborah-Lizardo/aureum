@@ -1,3 +1,202 @@
+// Espera o DOM carregar completamente antes de executar o script
+document.addEventListener('DOMContentLoaded', () => {
+
+    // --- Configuração Geral dos Gráficos ---
+    // Define a cor padrão da fonte para os gráficos, para que fiquem legíveis no fundo escuro
+    Chart.defaults.color = '#EAEAEA';
+    Chart.defaults.borderColor = '#444';
+
+    // --- Gráfico 1: Evolução do Patrimônio (Gráfico de Linha) ---
+    const ctxPatrimonio = document.getElementById('patrimonioChart');
+    if (ctxPatrimonio) {
+        new Chart(ctxPatrimonio, {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out'],
+                datasets: [{
+                    label: 'Patrimônio Total (R$)',
+                    data: [10000, 10500, 11200, 11000, 12000, 12800, 13500, 14000, 15200, 16000],
+                    borderColor: '#D4AF37', // Cor da linha (Dourado)
+                    backgroundColor: 'rgba(212, 175, 55, 0.1)', // Cor do preenchimento
+                    fill: true,
+                    tension: 0.3, // Deixa a linha suave
+                    pointBackgroundColor: '#D4AF37',
+                    pointBorderColor: '#FFF'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: false,
+                        ticks: {
+                            // Formata o eixo Y como moeda
+                            callback: function(value, index, values) {
+                                return 'R$ ' + value.toLocaleString('pt-BR');
+                            }
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: true,
+                        position: 'top',
+                    },
+                    tooltip: {
+                        backgroundColor: '#000',
+                        titleColor: '#D4AF37',
+                        bodyColor: '#FFF',
+                        callbacks: {
+                            label: function(context) {
+                                let label = context.dataset.label || '';
+                                if (label) {
+                                    label += ': ';
+                                }
+                                if (context.parsed.y !== null) {
+                                    label += new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(context.parsed.y);
+                                }
+                                return label;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    }
+
+    // --- Gráfico 2: Alocação de Ativos (Gráfico de Rosca/Doughnut) ---
+    const ctxAlocacao = document.getElementById('alocacaoChart');
+    if (ctxAlocacao) {
+        new Chart(ctxAlocacao, {
+            type: 'doughnut',
+            data: {
+                labels: ['Renda Fixa', 'Ações (BR)', 'Ações (EUA)', 'Fundos Imobiliários', 'Criptomoedas'],
+                datasets: [{
+                    label: 'Alocação',
+                    data: [40, 25, 15, 10, 10], // Valores em %
+                    backgroundColor: [
+                        '#B8860B', // Dourado Escuro
+                        '#D4AF37', // Dourado
+                        '#FFD700', // Dourado Claro
+                        '#F0E68C', // Khaki (Dourado pálido)
+                        '#DAA520'  // Goldenrod
+                    ],
+                    borderColor: '#1E1E1E', // Cor de fundo do card para dar espaçamento
+                    borderWidth: 3
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                let label = context.label || '';
+                                if (label) {
+                                    label += ': ';
+                                }
+                                if (context.parsed !== null) {
+                                    label += context.parsed + '%';
+                                }
+                                return label;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    }
+    // --- Seção Planejador Financeiro ---
+    const plannerForm = document.getElementById('planner-form');
+    const descricaoInput = document.getElementById('planner-descricao');
+    const dataInput = document.getElementById('planner-data');
+    const tipoInput = document.getElementById('planner-tipo');
+    const listaEntradas = document.getElementById('lista-entradas');
+    const listaSaidas = document.getElementById('lista-saidas');
+
+    // Placeholder original
+    const placeholderEntrada = listaEntradas.innerHTML;
+    const placeholderSaida = listaSaidas.innerHTML;
+
+    if (plannerForm) {
+        plannerForm.addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const descricao = descricaoInput.value;
+            const data = dataInput.value; // Formato YYYY-MM-DD
+            const tipo = tipoInput.value;
+
+            if (!descricao || !data) return; // Não adiciona se estiver vazio
+
+            // Formata data para DD/MM/YYYY
+            // Adiciona {timeZone: 'UTC'} para evitar problemas de fuso horário
+            const dataObj = new Date(data + 'T00:00:00');
+            const dataFormatada = dataObj.toLocaleDateString('pt-BR');
+
+            // Cria o novo item da lista
+            const li = document.createElement('li');
+            li.classList.add(tipo);
+            li.innerHTML = `
+                <div>
+                    <span>${descricao}</span>
+                    <div class="data">${dataFormatada}</div>
+                </div>
+                <button class="delete-btn">&times;</button>
+            `;
+
+            // Adiciona na lista correta
+            if (tipo === 'entrada') {
+                // Remove placeholder se for o primeiro item
+                if (listaEntradas.querySelector('em')) {
+                    listaEntradas.innerHTML = '';
+                }
+                listaEntradas.appendChild(li);
+            } else {
+                // Remove placeholder se for o primeiro item
+                if (listaSaidas.querySelector('em')) {
+                    listaSaidas.innerHTML = '';
+                }
+                listaSaidas.appendChild(li);
+            }
+
+            // Limpa o formulário
+            plannerForm.reset();
+        });
+    }
+
+    // Função para lidar com deleção (usando delegação de evento)
+    function handleListClick(event) {
+        if (event.target.classList.contains('delete-btn')) {
+            const item = event.target.parentElement;
+            const list = item.parentElement;
+
+            item.remove(); // Remove o item
+
+            // Verifica se a lista está vazia para adicionar o placeholder de volta
+            if (list.children.length === 0) {
+                if (list.id === 'lista-entradas') {
+                    list.innerHTML = placeholderEntrada;
+                } else {
+                    list.innerHTML = placeholderSaida;
+                }
+            }
+        }
+    }
+
+    if (listaEntradas) {
+        listaEntradas.addEventListener('click', handleListClick);
+    }
+    if (listaSaidas) {
+        listaSaidas.addEventListener('click', handleListClick);
+    }
+
+});
+//codigo marcelo
 document.addEventListener('DOMContentLoaded', () => {
             
     // Ativa os ícones Lucide
