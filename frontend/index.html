@@ -7,7 +7,12 @@
     <link rel="stylesheet" href="static/css/base.css">
     <link rel="stylesheet" href="static/css/reset.css">
     <link rel="stylesheet" href="static/css/index.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Link para o arquivo JavaScript externo -->
+    <script src="static/scripts/app.js"></script>
 </head>
 <body>
 
@@ -15,7 +20,6 @@
         <div class="container">
             <div class="logo-container">
                 <img src="img/logo.png" alt="Logo Aureum">
-                <span class="logo-slogan">Seu futuro vale ouro</span>
             </div> <nav>
                 <a href="#hero">Início</a>
                 <a href="#about">Filosofia</a>
@@ -28,33 +32,46 @@
     <main>
         <section id="hero">
             <div class="container">
-                <h2>Construindo sua mentalidade financeira.</h2>
-                <p>Mais do que números, o Aureum é seu aliado no planejamento e na tomada de decisões, incentivando escolhas seguras e equilibradas.</p>
-                <a href="#dashboard" class="cta-button">Conheça seu Painel</a>
+                <h2>Aureum: seu futuro vale ouro.</h2>
+                <p>Veja como seus hábitos financeiros impactam seu dia a dia, identifique oportunidades de economia e transforme seu futuro com decisões inteligentes.</p>
+                <div class="hero-button">
+                    <a href="#dashboard" class="cta-button">Conheça seu Painel</a>
+                </div>
             </div>
         </section>
 
         <section id="about" class="container">
-            <h3>🌟 Inspiração: A Filosofia Aureum</h3>
-            <div class="about-content">
-                <div class="about-text">
-                    <p>O nome <strong>Aureum</strong> (do latim <i>aurum</i>, que é ouro) foi escolhido por carregar o simbolismo de:</p>
-                    <ul>
-                        <li><strong>Valor</strong> – representar o que é essencial e importante.</li>
-                        <li><strong>Equilíbrio</strong> – o ponto central para estabilidade financeira.</li>
-                        <li><strong>Crescimento</strong> – a evolução que o conhecimento e a disciplina proporcionam.</li>
-                    </ul>
-                    <p>Acreditamos que o modo como lidamos com o dinheiro impacta diretamente a qualidade de vida, as oportunidades e o futuro. Mais do que uma ferramenta, o Aureum reflete uma filosofia de vida, pautada em clareza e visão de futuro.</p>
-                </div>
-                <div class="about-image">
-                    <div class="gold-icon">Au</div> 
+            <div class="container">
+                <h3><i data-lucide="scale"></i> A filosofia Aureum</h3>
+                <div class="about-content">
+                    <div class="about-text">
+                        <p>O nome <strong>Aureum</strong>, derivado do latim <i>aurum</i> (ouro), foi escolhido por simbolizar aquilo que é mais precioso: <strong>o seu futuro</strong>.</p>
+                        <p> Nosso objetivo é que cada usuário entenda exatamente para onde seu dinheiro vai, como ele pode render mais e como cada escolha influencia seu futuro.</p>
+
+                        <ul>
+                            <li><strong>Valor</strong> – enxergamos o essencial e ajudamos você a identificar o que realmente importa, transformando cada decisão financeira em algo significativo e consciente.</li>
+                            <li><strong>Equilíbrio</strong> – o Aureum guia suas escolhas de forma segura, promovendo estabilidade e evitando extremos que possam comprometer sua tranquilidade financeira.</li>
+                            <li><strong>Crescimento</strong> – com ferramentas e insights claros, apoiamos sua evolução contínua, ajudando você a planejar o futuro com disciplina, conhecimento e confiança.</li>
+                        </ul>
+                        <div class="about-slogan">
+                            <h2 class="highlight-slogan"><strong>Aureum, seu futuro vale ouro.</strong></h2>
+                        </div>
+
+                    </div>
+                    <div class="about-image">
+                        <div class="gold-icon">Au</div>
+                    </div>
                 </div>
             </div>
         </section>
 
         <section id="dashboard">
             <div class="container">
-                <h3>Seu Painel de Controle Financeiro</h3>
+
+
+                <h3>
+                    <i data-lucide="bar-chart"></i>
+                    Seu Painel de Controle Financeiro</h3>
                 <div class="dashboard-grid">
                     
                     <div class="dashboard-card chart-container">
@@ -71,41 +88,44 @@
             </div>
         </section>
         
-        <section id="planner" class="container">
-            <h3>📅 Planejador Financeiro</h3>
-            <p>Adicione suas próximas entradas e saídas para ter uma visão clara dos seus compromissos.</p>
+        <section id="planner">
+            <div class="container">
 
-            <form id="planner-form" class="planner-card">
-                <h4>Novo Lançamento</h4>
-                <div class="form-grid">
-                    <input type="text" id="planner-descricao" placeholder="Descrição (Ex: Salário, Aluguel)" required>
-                    <input type="date" id="planner-data" required>
-                    <select id="planner-tipo">
-                        <option value="entrada">Entrada (Receber)</option>
-                        <option value="saida">Saída (Pagar)</option>
-                    </select>
-                    <button type="submit" class="cta-button">Adicionar</button>
-                </div>
-            </form>
+                <h3><i data-lucide="dollar-sign"></i> Planejador Financeiro</h3>
+                <p>Adicione suas próximas entradas e saídas para ter uma visão clara dos seus compromissos.</p>
 
-            <div class="planner-lists">
-                <div class="planner-card">
-                    <h4>Próximas Entradas</h4>
-                    <ul id="lista-entradas">
-                        <li><em>Nenhuma entrada adicionada.</em></li>
-                    </ul>
-                </div>
-                <div class="planner-card">
-                    <h4>Próximas Saídas</h4>
-                    <ul id="lista-saidas">
-                        <li><em>Nenhuma saída adicionada.</em></li>
-                    </ul>
+                <form id="planner-form" class="planner-card">
+                    <h4>Novo Lançamento</h4>
+                    <div class="form-grid">
+                        <input type="text" id="planner-descricao" placeholder="Descrição (Ex: Salário, Aluguel)" required>
+                        <input type="date" id="planner-data" required>
+                        <select id="planner-tipo">
+                            <option value="entrada">Entrada (Receber)</option>
+                            <option value="saida">Saída (Pagar)</option>
+                        </select>
+                        <button type="submit" class="cta-button">Adicionar</button>
+                    </div>
+                </form>
+
+                <div class="planner-lists">
+                    <div class="planner-card">
+                        <h4>Próximas Entradas</h4>
+                        <ul id="lista-entradas">
+                            <li><em>Nenhuma entrada adicionada.</em></li>
+                        </ul>
+                    </div>
+                    <div class="planner-card">
+                        <h4>Próximas Saídas</h4>
+                        <ul id="lista-saidas">
+                            <li><em>Nenhuma saída adicionada.</em></li>
+                        </ul>
+                    </div>
                 </div>
             </div>
         </section>
 
         <section id="objectives" class="container">
-            <h3>🎯 Nossos Objetivos</h3>
+            <h3> Nossos Objetivos</h3>
             <div class="features-grid">
                 <div class="feature-card">
                     <h4>Planejamento e Disciplina</h4>
@@ -128,9 +148,11 @@
 
         <section id="vision">
             <div class="container">
-                <h3>🚀 Nossa Visão</h3>
+                <h3>
+                    <i data-lucide="trending-up"></i>
+                     Nossa Visão</h3>
                 <blockquote>
-                    "O Aureum busca se consolidar como uma solução que vai além da tecnologia: um guia confiável, que conecta pessoas às suas metas financeiras, incentivando o aprendizado contínuo e mostrando que <strong>organização hoje significa prosperidade amanhã</strong>."
+                    "O Aureum busca se consolidar como uma solução que vai além da tecnologia: um guia confiável, que conecta pessoas às suas metas financeiras, promovendo a inteligência financeira e mostrando que <strong>organização hoje significa prosperidade amanhã</strong>."
                 </blockquote>
             </div>
         </section>
@@ -139,10 +161,8 @@
 
     <footer>
         <div class="container">
-            <p>&copy; 2025 Aureum. Todos os direitos reservados. Feito com 💛 para seu futuro.</p>
+            <p>&copy; 2025 Aureum - Todos os direitos reservados</p>
         </div>
     </footer>
-
-    <script src="./static/scripts/app.js"></script>
 </body>
 </html>

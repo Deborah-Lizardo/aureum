@@ -1,22 +1,15 @@
 /* --- Variáveis Globais de Cor --- */
 :root {
-    --color-gold: #D4AF37;
-    --color-gold-dark: #B8860B;
+    --color-gold: #d5b342;
+    --color-gold-dark: #b6841d;
     --color-bg-dark: #121212;
     --color-card-dark: #1E1E1E;
     --color-border: #333333;
-    --color-text-primary: #EAEAEA;
-    --color-text-secondary: #AAAAAA;
+    --color-text-primary: #eeeded;
+    --color-text-secondary: #bdbdbd;
     --color-positive: #28a745;
     --color-negative: #dc3545;
     --color-neutral: #6c757d;
-}
-
-/* --- Reset e Padrões Globais --- */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
 }
 
 body {
@@ -74,9 +67,9 @@ header nav a:hover {
 .cta-button {
     background-color: var(--color-gold);
     color: var(--color-bg-dark);
-    padding: 0.8rem 1.5rem;
-    border-radius: 5px;
-    font-weight: 700;
+    padding: 0.8rem 1rem;
+    border-radius: 10px;
+    font-weight: 600;
     text-transform: uppercase;
     transition: background-color 0.3s ease;
 }
