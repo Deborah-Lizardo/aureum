@@ -121,78 +121,76 @@ document.addEventListener('DOMContentLoaded', () => {
     const listaSaidas = document.getElementById('lista-saidas');
 
     // Placeholder original
-    const placeholderEntrada = listaEntradas.innerHTML;
-    const placeholderSaida = listaSaidas.innerHTML;
+    if (listaEntradas && listaSaidas) { // Proteção para a página home.html
+        const placeholderEntrada = listaEntradas.innerHTML;
+        const placeholderSaida = listaSaidas.innerHTML;
 
-    if (plannerForm) {
-        plannerForm.addEventListener('submit', function(event) {
-            event.preventDefault();
+        if (plannerForm) {
+            plannerForm.addEventListener('submit', function(event) {
+                event.preventDefault();
 
-            const descricao = descricaoInput.value;
-            const data = dataInput.value; // Formato YYYY-MM-DD
-            const tipo = tipoInput.value;
+                const descricao = descricaoInput.value;
+                const data = dataInput.value; // Formato YYYY-MM-DD
+                const tipo = tipoInput.value;
 
-            if (!descricao || !data) return; // Não adiciona se estiver vazio
+                if (!descricao || !data) return; // Não adiciona se estiver vazio
 
-            // Formata data para DD/MM/YYYY
-            // Adiciona {timeZone: 'UTC'} para evitar problemas de fuso horário
-            const dataObj = new Date(data + 'T00:00:00');
-            const dataFormatada = dataObj.toLocaleDateString('pt-BR');
+                // Formata data para DD/MM/YYYY
+                // Adiciona {timeZone: 'UTC'} para evitar problemas de fuso horário
+                const dataObj = new Date(data + 'T00:00:00');
+                const dataFormatada = dataObj.toLocaleDateString('pt-BR');
 
-            // Cria o novo item da lista
-            const li = document.createElement('li');
-            li.classList.add(tipo);
-            li.innerHTML = `
-                <div>
-                    <span>${descricao}</span>
-                    <div class="data">${dataFormatada}</div>
-                </div>
-                <button class="delete-btn">&times;</button>
-            `;
+                // Cria o novo item da lista
+                const li = document.createElement('li');
+                li.classList.add(tipo);
+                li.innerHTML = `
+                    <div>
+                        <span>${descricao}</span>
+                        <div class="data">${dataFormatada}</div>
+                    </div>
+                    <button class="delete-btn">&times;</button>
+                `;
 
-            // Adiciona na lista correta
-            if (tipo === 'entrada') {
-                // Remove placeholder se for o primeiro item
-                if (listaEntradas.querySelector('em')) {
-                    listaEntradas.innerHTML = '';
-                }
-                listaEntradas.appendChild(li);
-            } else {
-                // Remove placeholder se for o primeiro item
-                if (listaSaidas.querySelector('em')) {
-                    listaSaidas.innerHTML = '';
-                }
-                listaSaidas.appendChild(li);
-            }
-
-            // Limpa o formulário
-            plannerForm.reset();
-        });
-    }
-
-    // Função para lidar com deleção (usando delegação de evento)
-    function handleListClick(event) {
-        if (event.target.classList.contains('delete-btn')) {
-            const item = event.target.parentElement;
-            const list = item.parentElement;
-
-            item.remove(); // Remove o item
-
-            // Verifica se a lista está vazia para adicionar o placeholder de volta
-            if (list.children.length === 0) {
-                if (list.id === 'lista-entradas') {
-                    list.innerHTML = placeholderEntrada;
+                // Adiciona na lista correta
+                if (tipo === 'entrada') {
+                    // Remove placeholder se for o primeiro item
+                    if (listaEntradas.querySelector('em')) {
+                        listaEntradas.innerHTML = '';
+                    }
+                    listaEntradas.appendChild(li);
                 } else {
-                    list.innerHTML = placeholderSaida;
+                    // Remove placeholder se for o primeiro item
+                    if (listaSaidas.querySelector('em')) {
+                        listaSaidas.innerHTML = '';
+                    }
+                    listaSaidas.appendChild(li);
+                }
+
+                // Limpa o formulário
+                plannerForm.reset();
+            });
+        }
+
+        // Função para lidar com deleção (usando delegação de evento)
+        function handleListClick(event) {
+            if (event.target.classList.contains('delete-btn')) {
+                const item = event.target.parentElement;
+                const list = item.parentElement;
+
+                item.remove(); // Remove o item
+
+                // Verifica se a lista está vazia para adicionar o placeholder de volta
+                if (list.children.length === 0) {
+                    if (list.id === 'lista-entradas') {
+                        list.innerHTML = placeholderEntrada;
+                    } else {
+                        list.innerHTML = placeholderSaida;
+                    }
                 }
             }
         }
-    }
 
-    if (listaEntradas) {
         listaEntradas.addEventListener('click', handleListClick);
-    }
-    if (listaSaidas) {
         listaSaidas.addEventListener('click', handleListClick);
     }
 
@@ -207,7 +205,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- Variáveis Globais de Estado ---
     const state = {
         userName: "Usuário",
-        preferredChart: "line", // 'line' ou 'bar'
+        preferredChart: "line", // 'line', 'bar', ou 'doughnut'
         theme: "dark" // 'dark' ou 'light'
     };
 
@@ -240,7 +238,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const shortcutLinks = document.querySelectorAll('[data-page-link]');
 
-    // --- Novos Seletores de Ajustes ---
+    // --- Seletores de Ajustes ---
     const settingsPage = document.getElementById('settings-page');
     const settingsMain = document.getElementById('settings-main');
     const settingsSubpages = document.querySelectorAll('.settings-subpage');
@@ -248,6 +246,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const gotoChangePassword = document.getElementById('goto-change-password');
     const gotoSpendingAlerts = document.getElementById('goto-spending-alerts');
     const chartPrefButtonsSettings = document.querySelectorAll('.chart-pref-btn');
+
+    // --- NOVOS Seletores de Metas ---
+    const goalsMain = document.getElementById('goals-main');
+    const goalEditPage = document.getElementById('goal-edit-page');
+    const gotoNewGoalButton = document.getElementById('goto-new-goal');
+    const goalFormTitle = document.getElementById('goal-form-title');
+    const editGoalButtons = document.querySelectorAll('.btn-edit-goal');
+    const goalBackBtn = document.querySelector('#goal-edit-page .settings-back-btn');
+
 
     // --- Funções de Navegação ---
 
@@ -257,7 +264,7 @@ document.addEventListener('DOMContentLoaded', () => {
      */
     function showMainPage(pageId) {
         [loginPage, preferencesPage, mainApp].forEach(page => {
-            page.classList.add('hidden');
+            if (page) page.classList.add('hidden');
         });
         const pageToShow = document.getElementById(pageId);
         if (pageToShow) {
@@ -289,20 +296,18 @@ document.addEventListener('DOMContentLoaded', () => {
             renderExpensesChart();
         }
 
-        // Se for a página de Ajustes, reseta para o menu principal
+        // Reseta sub-páginas de Ajustes e Metas
         if (pageId === 'settings-page') {
             showSettingsMain();
         }
+        if (pageId === 'goals-page') {
+            showGoalsMain();
+        }
     }
 
-    // --- Funções de Navegação Interna (Ajustes) (NOVO) ---
-
-    /**
-     * Mostra uma sub-página dentro de Ajustes (ex: 'settings-change-password')
-     * @param {string} subpageId - O ID da sub-página
-     */
+    // --- Funções de Navegação Interna (Ajustes) ---
     function showSettingsSubpage(subpageId) {
-        settingsMain.classList.add('hidden');
+        if (settingsMain) settingsMain.classList.add('hidden');
         settingsSubpages.forEach(sp => sp.classList.add('hidden'));
 
         const subpageToShow = document.getElementById(subpageId);
@@ -311,33 +316,53 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    /**
-     * Mostra o menu principal de Ajustes e esconde as sub-páginas
-     */
     function showSettingsMain() {
         settingsSubpages.forEach(sp => sp.classList.add('hidden'));
-        settingsMain.classList.remove('hidden');
+        if (settingsMain) settingsMain.classList.remove('hidden');
+    }
+
+    // --- NOVAS Funções de Navegação Interna (Metas) ---
+    function showGoalEditPage(isEdit = false) {
+        if (goalsMain) goalsMain.classList.add('hidden');
+        if (goalEditPage) goalEditPage.classList.remove('hidden');
+
+        if (goalFormTitle) {
+            goalFormTitle.textContent = isEdit ? 'Editar Meta' : 'Nova Meta';
+        }
+
+        // Simula o carregamento de dados da meta (em um app real, viria do ID)
+        if (isEdit) {
+            document.getElementById('goal-name').value = 'Viagem para o Japão';
+            document.getElementById('goal-target-amount').value = 15000;
+            document.getElementById('goal-current-amount').value = 8500;
+            document.getElementById('goal-icon').value = 'airplane';
+        } else {
+            // Limpa o formulário
+            document.getElementById('goal-name').value = '';
+            document.getElementById('goal-target-amount').value = '';
+            document.getElementById('goal-current-amount').value = '';
+            document.getElementById('goal-icon').value = 'airplane';
+        }
+    }
+
+    function showGoalsMain() {
+        if (goalEditPage) goalEditPage.classList.add('hidden');
+        if (goalsMain) goalsMain.classList.remove('hidden');
     }
 
 
     // --- Funções de Tema ---
-
-    /**
-     * Aplica o tema (claro ou escuro) ao body.
-     * @param {string} theme - 'light' ou 'dark'
-     */
     function applyTheme(theme) {
         state.theme = theme;
         if (theme === 'light') {
             body.classList.add('light-theme');
-            themeTogglePref.checked = false;
-            themeToggleSettings.checked = false;
+            if (themeTogglePref) themeTogglePref.checked = false;
+            if (themeToggleSettings) themeToggleSettings.checked = false;
         } else {
             body.classList.remove('light-theme');
-            themeTogglePref.checked = true;
-            themeToggleSettings.checked = true;
+            if (themeTogglePref) themeTogglePref.checked = true;
+            if (themeToggleSettings) themeToggleSettings.checked = true;
         }
-        // Atualiza os gráficos para o novo tema
         updateChartColors();
     }
 
@@ -345,10 +370,10 @@ document.addEventListener('DOMContentLoaded', () => {
         applyTheme(event.target.checked ? 'dark' : 'light');
     }
 
-    // --- Funções de Gráficos ---
+    // --- Funções de Gráficos (MODIFICADAS) ---
 
     /**
-     * Sincroniza a seleção de gráfico entre a tela de Preferências e Ajustes.
+     * Sincroniza a seleção de gráfico.
      */
     function syncChartPreference(chartType) {
         state.preferredChart = chartType;
@@ -367,40 +392,38 @@ document.addEventListener('DOMContentLoaded', () => {
         renderMainChart();
     }
 
-    /**
-     * Obtém as cores corretas para os gráficos com base no tema.
-     */
     function getChartColors() {
         const isLight = state.theme === 'light';
         return {
             text: isLight ? varToHex('--color-text-light-secondary') : varToHex('--color-text-secondary'),
-            grid: isLight ? varToHex('--color-border-light') : varToHex('--color-border')
+            grid: isLight ? varToHex('--color-border-light') : varToHex('--color-border'),
+            card: isLight ? varToHex('--color-card-light') : varToHex('--color-card-dark')
         };
     }
 
-    /**
-     * Converte uma variável CSS para seu valor Hex.
-     */
     function varToHex(varName) {
         return getComputedStyle(body).getPropertyValue(varName).trim();
     }
 
-    /**
-     * Atualiza as cores de todos os gráficos ativos.
-     */
     function updateChartColors() {
         const colors = getChartColors();
 
         [charts.main, charts.expenses].forEach(chartInstance => {
             if (chartInstance) {
-                if (chartInstance.options.scales.x) { // Proteção para doughnut
+                // Atualiza cores de texto e grid (para line/bar)
+                if (chartInstance.options.scales && chartInstance.options.scales.x) {
                     chartInstance.options.scales.x.ticks.color = colors.text;
                     chartInstance.options.scales.x.grid.color = colors.grid;
                     chartInstance.options.scales.y.ticks.color = colors.text;
                     chartInstance.options.scales.y.grid.color = colors.grid;
                 }
+                // Atualiza cores da legenda (todos os tipos)
                 if (chartInstance.options.plugins.legend) {
                     chartInstance.options.plugins.legend.labels.color = colors.text;
+                }
+                // Atualiza cor da borda (para doughnut)
+                if (chartInstance.config.type === 'doughnut') {
+                    chartInstance.data.datasets[0].borderColor = colors.card;
                 }
                 chartInstance.update();
             }
@@ -408,12 +431,13 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /**
-     * Renderiza o gráfico principal na tela Home.
+     * Renderiza o gráfico principal na tela Home (MODIFICADO).
      */
     function renderMainChart() {
-        if (!document.getElementById('mainChart')) return; // Não renderiza se a tela não estiver carregada
+        const mainChartCanvas = document.getElementById('mainChart');
+        if (!mainChartCanvas) return; // Sai se o canvas não existir
 
-        const ctx = document.getElementById('mainChart').getContext('2d');
+        const ctx = mainChartCanvas.getContext('2d');
         const chartTitle = document.getElementById('main-chart-title');
         const colors = getChartColors();
 
@@ -445,15 +469,53 @@ document.addEventListener('DOMContentLoaded', () => {
             ]
         };
 
-        let data, type;
+        // NOVA OPÇÃO DE GRÁFICO
+        const doughnutData = {
+            labels: ['Investimentos', 'Saldo em Conta', 'Reserva'],
+            datasets: [{
+                label: 'Alocação',
+                data: [45800, 12450, 12000], // Dados de exemplo da home
+                backgroundColor: [
+                    varToHex('--color-gold'),
+                    varToHex('--color-gold-dark'),
+                    varToHex('--color-neutral')
+                ],
+                borderColor: colors.card,
+                borderWidth: 4
+            }]
+        };
+
+        let data, type, options;
+
         if (state.preferredChart === 'line') {
             data = lineData;
             type = 'line';
-            chartTitle.textContent = "Evolução do Patrimônio";
-        } else {
+            if (chartTitle) chartTitle.textContent = "Evolução do Patrimônio";
+            options = {
+                scales: {
+                    y: { beginAtZero: false, ticks: { color: colors.text }, grid: { color: colors.grid } },
+                    x: { ticks: { color: colors.text }, grid: { color: colors.grid } }
+                }
+            };
+        } else if (state.preferredChart === 'bar') {
             data = barData;
             type = 'bar';
-            chartTitle.textContent = "Receita x Despesa (6 Meses)";
+            if (chartTitle) chartTitle.textContent = "Receita x Despesa (6 Meses)";
+            options = {
+                scales: {
+                    y: { beginAtZero: false, ticks: { color: colors.text }, grid: { color: colors.grid } },
+                    x: { ticks: { color: colors.text }, grid: { color: colors.grid } }
+                }
+            };
+        } else { // 'doughnut'
+            data = doughnutData;
+            type = 'doughnut';
+            if (chartTitle) chartTitle.textContent = "Alocação do Patrimônio";
+            options = {
+                plugins: {
+                    legend: { position: 'bottom' } // Legenda específica para rosca
+                }
+            };
         }
 
         if (charts.main) {
@@ -466,19 +528,11 @@ document.addEventListener('DOMContentLoaded', () => {
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
-                scales: {
-                    y: {
-                        beginAtZero: false,
-                        ticks: { color: colors.text },
-                        grid: { color: colors.grid }
-                    },
-                    x: {
-                        ticks: { color: colors.text },
-                        grid: { color: colors.grid }
-                    }
-                },
+                ...options, // Mescla as opções específicas
                 plugins: {
+                    ...options.plugins, // Mantém plugins específicos (ex: legenda da rosca)
                     legend: {
+                        ...options?.plugins?.legend,
                         labels: { color: colors.text }
                     }
                 }
@@ -490,10 +544,14 @@ document.addEventListener('DOMContentLoaded', () => {
      * Renderiza o gráfico de despesas (Doughnut).
      */
     function renderExpensesChart() {
-        if (!document.getElementById('expensesChart')) return; // Não renderiza se a tela não estiver carregada
-        if (charts.expenses) return; // Só renderiza se não existir
+        const expensesChartCanvas = document.getElementById('expensesChart');
+        if (!expensesChartCanvas) return;
+        if (charts.expenses) { // Destrói o gráfico antigo se existir, para evitar duplicação
+            charts.expenses.destroy();
+            charts.expenses = null;
+        }
 
-        const ctx = document.getElementById('expensesChart').getContext('2d');
+        const ctx = expensesChartCanvas.getContext('2d');
         const colors = getChartColors();
 
         const data = {
@@ -508,7 +566,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     '#F0E68C',
                     varToHex('--color-neutral')
                 ],
-                borderColor: state.theme === 'dark' ? varToHex('--color-card-dark') : varToHex('--color-card-light'),
+                borderColor: colors.card,
                 borderWidth: 4
             }]
         };
@@ -530,8 +588,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // --- Funções da IA (Simulação) ---
-
     function addChatMessage(message, sender) {
+        if (!chatMessages) return;
         const msgDiv = document.createElement('div');
         msgDiv.classList.add('chat-message', sender);
 
@@ -547,6 +605,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function handleChatSend() {
+        if (!chatInput) return;
         const message = chatInput.value.trim();
         if (message === '') return;
 
@@ -568,30 +627,33 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- Event Listeners ---
 
     // 1. Login
-    loginButton.addEventListener('click', (e) => {
-        e.preventDefault(); // Impede envio do formulário
-        showMainPage('preferences-page');
-    });
+    if (loginButton) {
+        loginButton.addEventListener('click', (e) => {
+            e.preventDefault();
+            showMainPage('preferences-page');
+        });
+    }
 
     // 2. Preferências
-    themeTogglePref.addEventListener('change', handleThemeToggle);
+    if (themeTogglePref) {
+        themeTogglePref.addEventListener('change', handleThemeToggle);
+    }
 
     chartOptions.forEach(option => {
         option.addEventListener('click', () => {
-            // Apenas atualiza o estado, o gráfico é renderizado ao salvar
             state.preferredChart = option.dataset.chartType;
             chartOptions.forEach(opt => opt.classList.remove('selected'));
             option.classList.add('selected');
         });
     });
 
-    savePrefsButton.addEventListener('click', () => {
-        // Sincroniza o estado final antes de ir para o app
-        syncChartPreference(state.preferredChart);
-        showMainPage('main-app');
-        showAppPage('home-page'); // Mostra a Home ao entrar
-        // renderMainChart() é chamado dentro de syncChartPreference
-    });
+    if (savePrefsButton) {
+        savePrefsButton.addEventListener('click', () => {
+            syncChartPreference(state.preferredChart);
+            showMainPage('main-app');
+            showAppPage('home-page');
+        });
+    }
 
     // 3. Navegação Principal
     navButtons.forEach(button => {
@@ -608,43 +670,65 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // 5. Chat da IA
-    chatSendButton.addEventListener('click', handleChatSend);
-    chatInput.addEventListener('keypress', (e) => {
-        if (e.key === 'Enter') {
-            handleChatSend();
-        }
-    });
+    if (chatSendButton) {
+        chatSendButton.addEventListener('click', handleChatSend);
+    }
+    if (chatInput) {
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') handleChatSend();
+        });
+    }
 
-    // 6. Configurações (ATUALIZADO)
-    themeToggleSettings.addEventListener('change', handleThemeToggle);
-
-    // Navegação interna de Ajustes
-    gotoChangePassword.addEventListener('click', () => showSettingsSubpage('settings-change-password'));
-    gotoSpendingAlerts.addEventListener('click', () => showSettingsSubpage('settings-spending-alerts'));
+    // 6. Configurações
+    if (themeToggleSettings) {
+        themeToggleSettings.addEventListener('change', handleThemeToggle);
+    }
+    if (gotoChangePassword) {
+        gotoChangePassword.addEventListener('click', () => showSettingsSubpage('settings-change-password'));
+    }
+    if (gotoSpendingAlerts) {
+        gotoSpendingAlerts.addEventListener('click', () => showSettingsSubpage('settings-spending-alerts'));
+    }
     settingsBackButtons.forEach(button => {
         button.addEventListener('click', () => showSettingsMain());
     });
-
-    // Seletor de gráfico em Ajustes
     chartPrefButtonsSettings.forEach(button => {
         button.addEventListener('click', () => {
             syncChartPreference(button.dataset.chartType);
         });
     });
 
-    logoutButton.addEventListener('click', () => {
-        // Reseta o estado e volta ao login
-        state.preferredChart = 'line';
-        applyTheme('dark');
-        showMainPage('login-page');
-        // Destrói gráficos para recriar no próximo login
-        if(charts.main) charts.main.destroy();
-        if(charts.expenses) charts.expenses.destroy();
-        charts.main = null;
-        charts.expenses = null;
+    if (logoutButton) {
+        logoutButton.addEventListener('click', () => {
+            state.preferredChart = 'line';
+            applyTheme('dark');
+            showMainPage('login-page');
+            if(charts.main) charts.main.destroy();
+            if(charts.expenses) charts.expenses.destroy();
+            charts.main = null;
+            charts.expenses = null;
+        });
+    }
+
+    // 7. NOVOS Listeners de Metas
+    if (gotoNewGoalButton) {
+        gotoNewGoalButton.addEventListener('click', () => showGoalEditPage(false));
+    }
+    if (goalBackBtn) {
+        goalBackBtn.addEventListener('click', () => showGoalsMain());
+    }
+    editGoalButtons.forEach(button => {
+        button.addEventListener('click', () => showGoalEditPage(true));
     });
 
+
     // --- Inicialização ---
-    applyTheme(state.theme); // Aplica o tema escuro inicial
-    syncChartPreference(state.preferredChart); // Sincroniza estado inicial do gráfico
+    // Só executa o setup inicial se não estivermos na landing page (index.html)
+    if (loginPage || mainApp) {
+        applyTheme(state.theme);
+        syncChartPreference(state.preferredChart);
+    }
+
+    // Ativa os ícones Lucide novamente (importante para ícones adicionados dinamicamente)
+    lucide.createIcons();
 });
