@@ -1,2 +1,13 @@
 .idea/*
 !.idea/.gitignore
+# Node
+node_modules/
+**/node_modules/
+
+# Vite cache
+.vite/
+**/.vite/
+
+# Build output
+dist/
+**/dist/
