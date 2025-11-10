@@ -93,11 +93,10 @@ function ExpensesPage() {
           // Formata os dados do backend para o formato esperado pelo componente
           const formattedTransactions = response.data.map(despesa => ({
             id: despesa.id,
-            name: despesa.descricao, // Usar 'descricao' do BD como 'name'
-            date: despesa.data_despesa, // Usar 'data_despesa' do BD como 'date' (deve ser YYYY-MM-DD)
-            amount: despesa.valor,
-            // Assumindo que o backend retorna o nome da categoria ou você tem um mapa
-            category: despesa.categoria_nome ? despesa.categoria_nome.toLowerCase().replace(/\s+/g, '') : 'outros'
+            name: despesa.name,
+            date: despesa.data_despesa,
+            amount: despesa.amount,
+            category: category
           }));
 
           setTransactions(formattedTransactions);
@@ -129,10 +128,9 @@ function ExpensesPage() {
     // 2. Filtrar por Período
     if (filterPeriod !== 'all') {
       tempTransactions = tempTransactions.filter(tx => {
-        // Assumindo que tx.date é uma string ISO válida ou pode ser convertida para Date
-        // Nota: O formato da data no seu BD é DATE, então o backend deve retornar 'YYYY-MM-DD'
+        //o backend deve retorna 'YYYY-MM-DD'
         const txDate = new Date(tx.date);
-        let startDate = new Date(0); // Começo do tempo
+        let startDate = new Date(0);
 
         if (filterPeriod === 'month') {
           // Início do mês atual
@@ -353,7 +351,7 @@ function ExpensesPage() {
               <PlusCircle /> {editingId ? 'Editar Despesa' : 'Adicionar Despesa Manual'}
             </h3>
             <button className="btn-secondary" style={{ padding: '8px 15px', whiteSpace: 'nowrap' }}>
-              Escanear Nota Fiscal (Em Breve)
+              Escanear Nota Fiscal
             </button>
           </div>
 
