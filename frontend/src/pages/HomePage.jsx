@@ -105,7 +105,6 @@ const doughnutChartOptions = {
   }
 };
 
-
 function HomePage() {
   
   // 4. LEIA o estado global do gráfico
