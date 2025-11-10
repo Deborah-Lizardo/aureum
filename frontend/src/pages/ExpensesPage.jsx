@@ -71,9 +71,7 @@ function ExpensesPage() {
   // ID do usuário (você pode mudar isso conforme necessário)
   const usuarioId = 1;
 
-  // ========================================
   // useEffect para buscar despesas do backend
-  // ========================================
   useEffect(() => {
     const loadDespesas = async () => {
       try {
@@ -105,9 +103,7 @@ function ExpensesPage() {
     loadDespesas();
   }, [usuarioId]);
 
-  // ========================================
   // Função para enviar nova despesa
-  // ========================================
   const handleSubmit = async (event) => {
     event.preventDefault();
 
@@ -141,17 +137,15 @@ function ExpensesPage() {
         setAmount('');
         setCategory('alimentacao');
 
-        alert('✅ Despesa adicionada com sucesso!');
+        alert('Despesa adicionada com sucesso!');
       }
     } catch (err) {
       console.error('Erro ao adicionar despesa:', err);
-      alert('❌ Erro ao adicionar despesa. Tente novamente.');
+      alert('Erro ao adicionar despesa. Tente novamente.');
     }
   };
 
-  // ========================================
   // Função auxiliar para obter ID da categoria
-  // ========================================
   const getCategoryId = (categoryName) => {
     const categoryMap = {
       alimentacao: 1,
@@ -176,7 +170,7 @@ function ExpensesPage() {
               color: '#c62828',
               borderRadius: '4px'
             }}>
-              ⚠️ {error}
+              ⚠ {error}
             </div>
         )}
 

@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "start": "node server/server.js",
-    "dev": "server/node_modules/.bin/nodemon server.js"
+    "dev": "nodemon server/server.js"
   },
   "keywords": ["aureum", "financial", "control", "backend"],
   "author": "Grupo 3 ",
