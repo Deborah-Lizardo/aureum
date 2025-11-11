@@ -21,11 +21,12 @@ DB_PASSWORD=v6rdpSVkdQBFi8Q5764
 # CONFIGURAÇÕES DO SERVIDOR
 # ========================================
 
-# Porta do servidor Express (padrão é 5000)
+# Porta do servidor Express
 PORT=5000
+
+FRONTEND_URL=http://localhost:5173
+
 
 # Ambiente (development ou production)
 NODE_ENV=development
 
-# URL do Frontend (para CORS)
-FRONTEND_URL=http://localhost:5173

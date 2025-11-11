@@ -2,20 +2,28 @@ import express from 'express';
 import cors from 'cors';
 import bodyParser from 'body-parser';
 import dotenv from 'dotenv';
+import path from 'path';
+import { fileURLToPath } from 'url';
 import { testConnection } from './db.js';
 
 // Importa as rotas
 import despesasRoutes from '../routes/routes_despesas.js';
 import metasRoutes from '../routes/routes_metas.js';
 
-// Carrega as variáveis de ambiente
-dotenv.config();
+// Corrige caminho do .env (porque o server.js está dentro da pasta /server)
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+dotenv.config({ path: path.join(__dirname, '../.env') });
+
+console.log('✅ FRONTEND_URL carregado do .env:', process.env.FRONTEND_URL);
 
 // Cria a aplicação Express
 const app = express();
 const PORT = process.env.PORT || 5000;
 
+// ====================
 // MIDDLEWARES
+// ====================
 
 // CORS - Permite requisições do frontend
 app.use(cors({
@@ -27,7 +35,9 @@ app.use(cors({
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
 
+// ====================
 // ROTAS
+// ====================
 
 // Rota de teste (GET /)
 app.get('/', (req, res) => {
@@ -56,8 +66,9 @@ app.use('/api/despesas', despesasRoutes);
 // Rotas de Metas
 app.use('/api/metas', metasRoutes);
 
+// ====================
 // TRATAMENTO DE ERROS 404
-
+// ====================
 app.use((req, res) => {
     res.status(404).json({
         success: false,
@@ -67,7 +78,9 @@ app.use((req, res) => {
     });
 });
 
+// ====================
 // INICIAR SERVIDOR
+// ====================
 async function startServer() {
     try {
         // Testa a conexão com o banco de dados
@@ -89,7 +102,7 @@ Endpoints disponíveis:
 - PUT /api/despesas/:id
 - PUT /api/metas/:id
 ========================================
-      `);
+            `);
         });
     } catch (error) {
         console.error('Erro ao iniciar servidor:', error);
