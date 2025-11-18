@@ -1,5 +1,6 @@
 import React from 'react';
 import { Wallet, ArrowDownCircle, TrendingUp, CheckCircle, Sparkles, Target } from 'lucide-react';
+import { useNavigate } from "react-router-dom";
 
 // Import do store global
 import useAppStore from '../stores/appStore.js';
@@ -90,6 +91,7 @@ const doughnutChartOptions = {
 
 function HomePage() {
   const mainChartType = useAppStore((state) => state.mainChartType);
+  const navigate = useNavigate(); // <--- ADICIONADO
 
   const renderMainChart = () => {
     switch (mainChartType) {
@@ -168,16 +170,26 @@ function HomePage() {
         </div>
 
         <div className="shortcuts-grid">
-          <div className="shortcut-card card">
+          <div
+              className="shortcut-card card"
+              onClick={() => navigate("/app/ai")}
+              style={{ cursor: "pointer" }}
+          >
             <Sparkles size={24} />
             <h4>Assistente IA</h4>
             <p>Peça dicas de economia</p>
           </div>
-          <div className="shortcut-card card">
+
+          <div
+              className="shortcut-card card"
+              onClick={() => navigate("/app/goals")}
+              style={{ cursor: "pointer" }}
+          >
             <Target size={24} />
             <h4>Minhas Metas</h4>
             <p>Ver progresso da viagem</p>
           </div>
+
         </div>
       </section>
   );
