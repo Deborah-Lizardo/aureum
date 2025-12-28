@@ -133,15 +133,3 @@ O frontend está na pasta raiz do projeto.
     npm run dev
     ```
     O frontend estará acessível em `http://localhost:5173`.
-
-## 🧪 Teste Funcional
-
-Após seguir os passos acima, o projeto estará rodando e conectado ao banco de dados.
-
-1.  Acesse `http://localhost:5173` no seu navegador.
-2.  Navegue para a página **Despesas** (`/expenses` ).
-    *   **Resultado Esperado:** A lista de transações deve ser carregada do banco de dados (tabela `despesas`).
-    *   **Teste:** Tente adicionar uma nova despesa usando o formulário.
-3.  Navegue para a página **Metas** (`/goals`).
-    *   **Resultado Esperado:** A lista de metas deve ser carregada do banco de dados (tabela `metas`).
-    *   **Teste:** Tente criar uma nova meta.
