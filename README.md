@@ -20,7 +20,7 @@ Mais do que trabalhar com números, o foco está em apoiar a construção de uma
 Acreditamos que o modo como lidamos com o dinheiro impacta diretamente a qualidade de vida, as oportunidades e o futuro.  
 Por isso, o Aureum nasce como um **aliado no planejamento e na tomada de decisões**, incentivando escolhas seguras e equilibradas.  
 
----
+--
 
 ## 🎯 Objetivo
 
@@ -45,14 +45,14 @@ Mais do que uma ferramenta, o Aureum reflete uma **filosofia de vida**, pautada 
 
 ---
 
-## 🚀 Visão
+##  Visão
 
 O **Aureum** busca se consolidar como uma solução que vai além da tecnologia:  
 um **guia confiável**, que conecta pessoas às suas metas financeiras, incentivando o aprendizado contínuo e mostrando que **organização hoje significa prosperidade amanhã**.  
 
 ---
 
-# 🚀 Projeto Aureum - Controle Financeiro com IA
+# Projeto Aureum - Controle Financeiro com IA
 
 Este repositório contém o projeto Full-Stack (Frontend React e Backend Node.js/Express) do aplicativo Aureum.
 
