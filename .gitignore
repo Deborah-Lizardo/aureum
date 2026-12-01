@@ -4,3 +4,11 @@
 node_modules/
 frontend/node_modules/
 frontend/.vite/
+
+# Variáveis de ambiente (senhas e chaves): nunca enviar para o GitHub
+.env
+.env.*
+!.env.example
+
+# Build
+frontend/dist/
