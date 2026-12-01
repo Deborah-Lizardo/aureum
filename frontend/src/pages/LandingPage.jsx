@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import '../../public/static/css/base.css';
 import '../../public/static/css/index.css';
+import { Link } from 'react-router-dom';
 import { Scale, BarChart, DollarSign, TrendingUp } from 'lucide-react';
 import { Line, Pie } from 'react-chartjs-2';
 import {
@@ -81,14 +82,14 @@ function LandingPage() {
             <header>
                 <div className="container">
                     <div className="logo-container">
-                        <img src="/img/logo.png" alt="Logo Aureum" />
+                        <img src={`${import.meta.env.BASE_URL}img/logo.png`} alt="Logo Aureum" />
                     </div>
                     <nav>
                         <a href="#hero">Início</a>
                         <a href="#about">Filosofia</a>
                         <a href="#dashboard">Painel</a>
                         <a href="#objectives">Objetivos</a>
-                        <a href="/login" className="cta-button nav-cta">Login</a>
+                        <Link to="/login" className="cta-button nav-cta">Login</Link>
                     </nav>
                 </div>
             </header>

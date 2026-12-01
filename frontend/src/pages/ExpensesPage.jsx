@@ -48,6 +48,12 @@ const categoryIcons = {
   outros: <Shield />
 };
 
+// Converte o nome da categoria vindo da API (ex.: "Alimentação") para a chave usada na tela (ex.: "alimentacao")
+const toCategoryKey = (name) => (name || 'outros')
+  .toLowerCase()
+  .normalize('NFD')
+  .replace(/[\u0300-\u036f]/g, '');
+
 // Dados iniciais (será substituído pelos dados do backend)
 const initialTransactions = []; // Alterado para array vazio para forçar o carregamento do backend
 
@@ -96,7 +102,7 @@ function ExpensesPage() {
             name: despesa.name,
             date: despesa.data_despesa,
             amount: despesa.amount,
-            category: category
+            category: toCategoryKey(despesa.category)
           }));
 
           setTransactions(formattedTransactions);

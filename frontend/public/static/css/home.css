@@ -195,7 +195,7 @@ body.light-theme .nav-button i, body.light-theme .nav-button span {
     height: 120px;
     margin-bottom: 1.5rem;
     /* Usando um placeholder para o logo.png */
-    content: url('https://placehold.co/120x120/D4AF37/121212?text=Au');
+    content: url('../../img/logo.png');
     border-radius: 50%;
     border: 2px solid var(--color-gold);
 }

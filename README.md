@@ -54,6 +54,18 @@ um **guia confiável**, que conecta pessoas às suas metas financeiras, incentiv
 
 # Projeto Aureum - Controle Financeiro com IA
 
+## 🌐 Demonstração online
+
+**Acesse:** https://deborah-lizardo.github.io/aureum/
+
+A demonstração roda só o frontend, no GitHub Pages:
+
+- os dados de exemplo e o que você cadastrar ficam salvos **apenas no seu navegador** (localStorage);
+- o assistente usa **respostas prontas** calculadas a partir desses dados, sem chamar a IA de verdade;
+- o login aceita qualquer e-mail e senha.
+
+Para usar com o backend, o banco MySQL e a IA (Groq), siga o passo a passo abaixo.
+
 Este repositório contém o projeto Full-Stack (Frontend React e Backend Node.js/Express) do aplicativo Aureum.
 
 ## ⚙️ Tecnologias Utilizadas
@@ -74,20 +86,20 @@ Siga os passos abaixo para configurar e rodar o projeto localmente.
 O projeto utiliza o MySQL. Você precisará ter o MySQL Server instalado e rodando.
 
 1.  **Crie o Banco de Dados:** Abra o MySQL Workbench ou seu cliente SQL preferido.
-2.  **Execute o Script:** Execute o script SQL completo fornecido no arquivo `server/aureum_database.sql`. Este script cria todas as tabelas (`usuarios`, `despesas`, `metas`, etc.) e insere dados de exemplo para teste.
+2.  **Execute o Script:** crie as tabelas `usuarios`, `categorias_despesas`, `despesas` e `metas` usadas pelas rotas em `backend/routes/`. (O script SQL ainda será adicionado ao repositório.)
 
 ### 2. Backend (Node.js/Express)
 
-O backend está localizado na pasta `server/`.
+O backend está localizado na pasta `backend/`.
 
 1.  **Instale as Dependências:**
     ```bash
-    cd server
+    cd backend
     npm install
     ```
 
 2.  **Configure as Variáveis de Ambiente:**
-    Crie um arquivo `.env` na pasta `server/` e configure as credenciais do seu banco de dados.
+    Copie o arquivo `backend/.env.example` para `backend/.env` e preencha as credenciais do banco e a chave da Groq. **Nunca envie o `.env` para o GitHub.**
     
     **Exemplo de `.env`:**
     ```env
@@ -111,17 +123,16 @@ O backend está localizado na pasta `server/`.
 
 ### 3. Frontend (React )
 
-O frontend está na pasta raiz do projeto.
+O frontend está na pasta `frontend/`.
 
 1.  **Instale as Dependências:**
     ```bash
-    # Volte para a raiz do projeto
-    cd .. 
+    cd frontend
     npm install
     ```
 
 2.  **Configure a URL da API:**
-    Crie um arquivo `.env.local` na **raiz** do projeto para apontar para o backend.
+    Copie `frontend/.env.example` para `frontend/.env.local` para apontar para o backend.
     
     **Conteúdo de `.env.local`:**
     ```env

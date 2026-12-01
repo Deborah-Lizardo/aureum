@@ -1,9 +1,16 @@
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5173/api';
+import * as demo from './demoStore.js';
+
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+
+// Modo demonstração: sem backend, os dados ficam no localStorage do navegador.
+// Ligado com VITE_DEMO=true (é o que o deploy no GitHub Pages usa).
+export const DEMO_MODE = import.meta.env.VITE_DEMO === 'true';
 
 // ========================================
 // FUNÇÕES DE DESPESAS
 
 export async function fetchDespesas(usuarioId = 1) {
+    if (DEMO_MODE) return demo.listDespesas();
     try {
         const response = await fetch(`${API_BASE_URL}/despesas?usuario_id=${usuarioId}`);
         if (!response.ok) throw new Error('Erro ao buscar despesas');
@@ -15,6 +22,7 @@ export async function fetchDespesas(usuarioId = 1) {
 }
 
 export async function fetchDespesaById(id) {
+    if (DEMO_MODE) return demo.getDespesa(id);
     try {
         const response = await fetch(`${API_BASE_URL}/despesas/${id}`);
         if (!response.ok) throw new Error('Despesa não encontrada');
@@ -26,6 +34,7 @@ export async function fetchDespesaById(id) {
 }
 
 export async function createDespesa(despesa) {
+    if (DEMO_MODE) return demo.addDespesa(despesa);
     try {
         const response = await fetch(`${API_BASE_URL}/despesas`, {
             method: 'POST',
@@ -43,6 +52,7 @@ export async function createDespesa(despesa) {
 }
 
 export async function updateDespesa(id, despesa) {
+    if (DEMO_MODE) return demo.editDespesa(id, despesa);
     try {
         const response = await fetch(`${API_BASE_URL}/despesas/${id}`, {
             method: 'PUT',
@@ -60,6 +70,7 @@ export async function updateDespesa(id, despesa) {
 }
 
 export async function deleteDespesa(id) {
+    if (DEMO_MODE) return demo.removeDespesa(id);
     try {
         const response = await fetch(`${API_BASE_URL}/despesas/${id}`, {
             method: 'DELETE'
@@ -77,6 +88,7 @@ export async function deleteDespesa(id) {
 // ========================================
 
 export async function fetchMetas(usuarioId = 1) {
+    if (DEMO_MODE) return demo.listMetas();
     try {
         const response = await fetch(`${API_BASE_URL}/metas?usuario_id=${usuarioId}`);
         if (!response.ok) throw new Error('Erro ao buscar metas');
@@ -88,6 +100,7 @@ export async function fetchMetas(usuarioId = 1) {
 }
 
 export async function fetchMetaById(id) {
+    if (DEMO_MODE) return demo.getMeta(id);
     try {
         const response = await fetch(`${API_BASE_URL}/metas/${id}`);
         if (!response.ok) throw new Error('Meta não encontrada');
@@ -99,6 +112,7 @@ export async function fetchMetaById(id) {
 }
 
 export async function createMeta(meta) {
+    if (DEMO_MODE) return demo.addMeta(meta);
     try {
         const response = await fetch(`${API_BASE_URL}/metas`, {
             method: 'POST',
@@ -116,6 +130,7 @@ export async function createMeta(meta) {
 }
 
 export async function updateMeta(id, meta) {
+    if (DEMO_MODE) return demo.editMeta(id, meta);
     try {
         const response = await fetch(`${API_BASE_URL}/metas/${id}`, {
             method: 'PUT',
@@ -133,6 +148,7 @@ export async function updateMeta(id, meta) {
 }
 
 export async function deleteMeta(id) {
+    if (DEMO_MODE) return demo.removeMeta(id);
     try {
         const response = await fetch(`${API_BASE_URL}/metas/${id}`, {
             method: 'DELETE'
@@ -146,6 +162,7 @@ export async function deleteMeta(id) {
 }
 
 export async function sendMessageToAI(message) {
+    if (DEMO_MODE) return demo.demoReply(message);
     try {
         const response = await fetch(`${API_BASE_URL}/ai/chat`, {
             method: 'POST',

@@ -36,6 +36,7 @@ router.get('/', async (req, res) => {
             id: row.id,
             name: row.descricao,
             amount: parseFloat(row.valor),
+            data_despesa: new Date(row.data_despesa).toISOString().split('T')[0],
             date: new Date(row.data_despesa).toLocaleDateString('pt-BR'),
             category: row.categoria || 'Outros',
             icon: row.icone

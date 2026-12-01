@@ -177,3 +177,14 @@ td.neutral {
         grid-template-columns: 1fr;
     }
 }
+
+/* Aviso do modo demonstração (GitHub Pages) */
+.demo-banner {
+    margin: 0 0 1.5rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--color-gold);
+    border-radius: 8px;
+    background-color: var(--color-card-dark);
+    color: var(--color-text-primary);
+    font-size: 0.95rem;
+}

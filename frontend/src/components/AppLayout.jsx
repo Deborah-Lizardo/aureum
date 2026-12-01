@@ -1,5 +1,6 @@
 import React from 'react';
 import { Outlet, NavLink } from 'react-router-dom';
+import { DEMO_MODE } from '../services/apiService.js';
 
 // 1. Importamos os ícones que precisamos
 import {
@@ -55,6 +56,11 @@ function AppLayout() {
       </nav>
 
       <main id="app-content">
+        {DEMO_MODE && (
+          <p className="demo-banner" role="status">
+            Versão de demonstração: os dados ficam salvos apenas neste navegador e o assistente usa respostas prontas.
+          </p>
+        )}
         <Outlet />
       </main>
     </div>

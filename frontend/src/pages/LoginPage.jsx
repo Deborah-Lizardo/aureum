@@ -22,7 +22,7 @@ function LoginPage() {
         <section id="login-page" className="app-page">
             <div className="login-container card">
                 <img
-                    src="https://placehold.co/120x120/D4AF37/121212?text=Au"
+                    src={`${import.meta.env.BASE_URL}img/logo.png`}
                     alt="Logo Aureum"
                     className="login-logo"
                 />
