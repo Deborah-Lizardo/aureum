@@ -98,6 +98,11 @@ function LandingPage() {
                 {/* Hero */}
                 <section id="hero">
                     <div className="container">
+                        <img
+                            src={`${import.meta.env.BASE_URL}img/auri.svg`}
+                            alt="Auri, o mascote do Aureum: uma moedinha dourada acenando"
+                            className="hero-mascot"
+                        />
                         <h2>Aureum: seu futuro vale ouro.</h2>
                         <p>
                             Veja como seus hábitos financeiros impactam seu dia a dia, identifique oportunidades de economia e transforme seu futuro com decisões inteligentes.

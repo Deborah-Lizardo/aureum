@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 440" role="img" aria-labelledby="t">
+  <title id="t">Auri, mascote do Aureum: uma moedinha dourada fofa, com um broto na cabeça, acenando</title>
+  <!-- sombra -->
+  <ellipse cx="200" cy="420" rx="96" ry="11" fill="#000" opacity=".16"/>
+  <!-- pezinhos -->
+  <ellipse cx="166" cy="404" rx="26" ry="15" fill="#B8801A"/>
+  <ellipse cx="234" cy="404" rx="26" ry="15" fill="#B8801A"/>
+  <!-- bracinho esquerdo acenando -->
+  <path d="M84 238 q-30 -22 -30 -58" fill="none" stroke="#D89A1E" stroke-width="18" stroke-linecap="round"/>
+  <circle cx="54" cy="174" r="16" fill="#F7C53A"/>
+  <!-- bracinho direito -->
+  <path d="M316 250 q26 10 34 32" fill="none" stroke="#D89A1E" stroke-width="18" stroke-linecap="round"/>
+  <circle cx="352" cy="288" r="16" fill="#F7C53A"/>
+  <!-- broto na cabeça -->
+  <path d="M200 92 q-2 -26 6 -44" fill="none" stroke="#3F8F4A" stroke-width="7" stroke-linecap="round"/>
+  <path d="M204 62 q-36 -4 -48 -34 q38 -2 48 34z" fill="#6BC873"/>
+  <path d="M206 56 q30 -18 36 -46 q-34 4 -36 46z" fill="#5DB866"/>
+  <!-- corpo: moeda gordinha -->
+  <ellipse cx="200" cy="252" rx="150" ry="146" fill="#D89A1E"/>
+  <ellipse cx="200" cy="244" rx="150" ry="146" fill="#F7C53A"/>
+  <ellipse cx="200" cy="244" rx="126" ry="122" fill="none" stroke="#FCE7A8" stroke-width="6"/>
+  <!-- brilhos -->
+  <path d="M104 178 q20 -46 68 -62" fill="none" stroke="#FFF7DE" stroke-width="13" stroke-linecap="round" opacity=".85"/>
+  <circle cx="300" cy="150" r="7" fill="#FFF7DE" opacity=".9"/>
+  <!-- olhos grandes, mais baixos -->
+  <ellipse cx="152" cy="250" rx="30" ry="34" fill="#2B1A07"/>
+  <ellipse cx="248" cy="250" rx="30" ry="34" fill="#2B1A07"/>
+  <circle cx="163" cy="236" r="12" fill="#fff"/>
+  <circle cx="259" cy="236" r="12" fill="#fff"/>
+  <circle cx="143" cy="264" r="6" fill="#fff"/>
+  <circle cx="239" cy="264" r="6" fill="#fff"/>
+  <!-- bochechas -->
+  <ellipse cx="110" cy="292" rx="24" ry="14" fill="#F2876B" opacity=".6"/>
+  <ellipse cx="290" cy="292" rx="24" ry="14" fill="#F2876B" opacity=".6"/>
+  <!-- boquinha -->
+  <path d="M186 292 q7 10 14 0 q7 10 14 0" fill="none" stroke="#2B1A07" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- marca Au -->
+  <text x="200" y="352" text-anchor="middle" font-family="Georgia, serif" font-size="30" font-weight="700" fill="#FCE7A8">Au</text>
+</svg>

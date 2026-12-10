@@ -22,9 +22,9 @@ function LoginPage() {
         <section id="login-page" className="app-page">
             <div className="login-container card">
                 <img
-                    src={`${import.meta.env.BASE_URL}img/logo.png`}
-                    alt="Logo Aureum"
-                    className="login-logo"
+                    src={`${import.meta.env.BASE_URL}img/auri.svg`}
+                    alt="Auri, o mascote do Aureum, dando as boas-vindas"
+                    className="login-mascot"
                 />
                 <h2>Bem-vindo de volta</h2>
                 <p>Seu futuro vale ouro. Faça o login.</p>

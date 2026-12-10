@@ -188,3 +188,28 @@ td.neutral {
     color: var(--color-text-primary);
     font-size: 0.95rem;
 }
+
+/* Auri, o mascote do Aureum */
+.hero-mascot {
+    display: block;
+    width: 150px;
+    height: auto;
+    margin: 0 auto 1.5rem;
+    animation: auri-float 3s ease-in-out infinite;
+}
+
+.login-mascot {
+    display: block;
+    width: 110px;
+    height: auto;
+    margin: 0 auto 1rem;
+}
+
+@keyframes auri-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-mascot { animation: none; }
+}
